@@ -1,0 +1,918 @@
+{% doc %}
+  @prompt
+    Create a premium minimalist footer inspired by the Shopify Savor theme.
+    
+    Layout:
+    - Four columns.
+    - Column 1: SHOP (Barbecue, Dipping, Gifts, Merch)
+    - Column 2: ASK (Shipping, Returns, FAQ, About Us)
+    - Column 3: CONNECT (Contact Us, Instagram, YouTube, TikTok)
+    - Column 4: Newsletter with the heading "WE SEND TASTY EMAILS", an email input with only a bottom border, and a right arrow submit button.
+    
+    Style:
+    White background, black typography, bold uppercase headings, generous spacing, clean editorial design, modern food brand aesthetic, responsive on desktop and mobile, similar to the Shopify Savor theme., Create a minimalist footer inspired by the Shopify Savor theme.
+    
+    Do not use Liquid forms or custom form tags.
+    
+    Create four columns:
+    - Shop
+    - Ask
+    - Connect
+    - Newsletter
+    
+    For the newsletter, use only a simple email input and a submit arrow button with HTML only.
+    
+    White background, black text, lots of spacing, responsive layout., Create a minimalist Shopify footer identical to the Savor theme.
+    
+    Use a 4-column desktop layout.
+    
+    Left column: SHOP with links Barbecue, Dipping, Gifts, Merch.
+    
+    Second column: ASK with links Shipping, Returns, FAQ, About Us.
+    
+    Third column: CONNECT with links Contact Us, Instagram, YouTube, TikTok.
+    
+    Fourth column: Newsletter titled "WE SEND TASTY EMAILS" with a single email input and arrow submit button.
+    
+    All four columns must stay on one horizontal row.
+    
+    Use black headings, white background, thin bottom border on the email field, generous whitespace, minimalist typography, no cards, no shadows, no rounded boxes, responsive like the Shopify Savor theme., Recreate the Shopify Savor theme footer as closely as possible.
+    
+    Requirements:
+    
+    - Use a single horizontal row with exactly four columns.
+    - Columns must be aligned at the top and have equal spacing.
+    
+    Column 1:
+    Heading: SHOP
+    Links:
+    Barbecue
+    Dipping
+    Gifts
+    Merch
+    
+    Column 2:
+    Heading: ASK
+    Links:
+    Shipping
+    Returns
+    FAQ
+    About us
+    
+    Column 3:
+    Heading: CONNECT
+    Links:
+    Contact us
+    Instagram
+    YouTube
+    TikTok
+    
+    Column 4:
+    Heading:
+    WE SEND TASTY EMAILS
+    
+    Place a minimalist email input directly below the heading.
+    
+    The email field must have:
+    - only a thin bottom border
+    - transparent background
+    - no outline
+    - no rounded corners
+    - no border except the bottom
+    - a right arrow icon aligned to the far right
+    
+    Design:
+    
+    - White background (#ffffff)
+    - Black text (#111111)
+    - Headings are uppercase, bold, condensed
+    - Body links are regular weight
+    - Plenty of white space
+    - Maximum content width around 1400px
+    - Horizontal padding around 40px
+    - Top padding around 60px
+    - Bottom padding around 40px
+    - No cards
+    - No shadows
+    - No borders
+    - No boxes
+    - No background behind columns
+    - Newsletter column should be wider than the other columns.
+    
+    Desktop:
+    All four columns must stay on one line.
+    
+    Mobile:
+    Stack columns vertically.
+    
+    At the very bottom add:
+    
+    © 2026 Savor, Powered by Shopify
+    
+    aligned to the left in small gray text.
+    
+    The layout should visually match the Shopify Savor theme as closely as possible.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-savor-footer-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    background-color: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-savor-footer-container-{{ ai_gen_id }} {
+    max-width: {{ block.settings.max_width }}px;
+    margin: 0 auto;
+    padding: {{ block.settings.padding_top }}px {{ block.settings.horizontal_padding }}px {{ block.settings.padding_bottom }}px;
+  }
+
+  .ai-savor-footer-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.5fr;
+    gap: {{ block.settings.column_gap }}px;
+    align-items: start;
+    margin-bottom: {{ block.settings.copyright_spacing }}px;
+  }
+
+  .ai-savor-footer-column-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ai-savor-footer-heading-{{ ai_gen_id }} {
+    font-size: {{ block.settings.heading_size }}px;
+    font-weight: {{ block.settings.heading_weight }};
+    text-transform: uppercase;
+    letter-spacing: {{ block.settings.letter_spacing }}px;
+    margin: 0 0 {{ block.settings.heading_spacing }}px 0;
+    color: {{ block.settings.heading_color }};
+    line-height: 1.2;
+  }
+
+  .ai-savor-footer-links-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: {{ block.settings.link_gap }}px;
+  }
+
+  .ai-savor-footer-link-{{ ai_gen_id }} {
+    font-size: {{ block.settings.link_size }}px;
+    font-weight: {{ block.settings.link_weight }};
+    color: {{ block.settings.link_color }};
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    line-height: 1.6;
+  }
+
+  .ai-savor-footer-link-{{ ai_gen_id }}:hover {
+    opacity: 0.6;
+  }
+
+  .ai-savor-footer-newsletter-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ai-savor-footer-newsletter-heading-{{ ai_gen_id }} {
+    font-size: {{ block.settings.newsletter_heading_size }}px;
+    font-weight: {{ block.settings.heading_weight }};
+    text-transform: uppercase;
+    letter-spacing: {{ block.settings.letter_spacing }}px;
+    margin: 0 0 {{ block.settings.heading_spacing }}px 0;
+    color: {{ block.settings.heading_color }};
+    line-height: 1.2;
+    max-width: 200px;
+  }
+
+  .ai-savor-footer-input-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .ai-savor-footer-input-{{ ai_gen_id }} {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid {{ block.settings.border_color }};
+    padding: 0 40px {{ block.settings.input_padding }}px 0;
+    font-size: {{ block.settings.input_size }}px;
+    font-weight: {{ block.settings.input_weight }};
+    color: {{ block.settings.text_color }};
+    outline: none;
+    font-family: inherit;
+    border-radius: 0;
+  }
+
+  .ai-savor-footer-input-{{ ai_gen_id }}::placeholder {
+    color: {{ block.settings.placeholder_color }};
+    opacity: 1;
+  }
+
+  .ai-savor-footer-input-{{ ai_gen_id }}:focus {
+    border-bottom-color: {{ block.settings.text_color }};
+  }
+
+  .ai-savor-footer-submit-{{ ai_gen_id }} {
+    position: absolute;
+    right: 0;
+    bottom: {{ block.settings.input_padding }}px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: {{ block.settings.arrow_color }};
+    transition: opacity 0.2s ease;
+  }
+
+  .ai-savor-footer-submit-{{ ai_gen_id }}:hover {
+    opacity: 0.6;
+  }
+
+  .ai-savor-footer-submit-{{ ai_gen_id }} svg {
+    width: {{ block.settings.arrow_size }}px;
+    height: {{ block.settings.arrow_size }}px;
+    stroke-width: {{ block.settings.arrow_stroke }};
+  }
+
+  .ai-savor-footer-copyright-{{ ai_gen_id }} {
+    font-size: {{ block.settings.copyright_size }}px;
+    color: {{ block.settings.copyright_color }};
+    line-height: 1.6;
+  }
+
+  .ai-savor-footer-copyright-{{ ai_gen_id }} a {
+    color: {{ block.settings.copyright_color }};
+    text-decoration: none;
+  }
+
+  .ai-savor-footer-copyright-{{ ai_gen_id }} a:hover {
+    opacity: 0.6;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-savor-footer-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+      gap: {{ block.settings.tablet_row_gap }}px {{ block.settings.column_gap }}px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-savor-footer-container-{{ ai_gen_id }} {
+      padding: {{ block.settings.mobile_padding_top }}px {{ block.settings.mobile_horizontal_padding }}px {{ block.settings.mobile_padding_bottom }}px;
+    }
+
+    .ai-savor-footer-grid-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: {{ block.settings.mobile_column_gap }}px;
+    }
+
+    .ai-savor-footer-newsletter-heading-{{ ai_gen_id }} {
+      max-width: 100%;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-savor-footer-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-savor-footer-container-{{ ai_gen_id }}">
+    <div class="ai-savor-footer-grid-{{ ai_gen_id }}">
+      <div class="ai-savor-footer-column-{{ ai_gen_id }}">
+        {% if block.settings.shop_heading != blank %}
+          <h3 class="ai-savor-footer-heading-{{ ai_gen_id }}">{{ block.settings.shop_heading }}</h3>
+        {% endif %}
+        <div class="ai-savor-footer-links-{{ ai_gen_id }}">
+          {% if block.settings.shop_link_1_text != blank %}
+            <a href="{{ block.settings.shop_link_1_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.shop_link_1_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.shop_link_2_text != blank %}
+            <a href="{{ block.settings.shop_link_2_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.shop_link_2_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.shop_link_3_text != blank %}
+            <a href="{{ block.settings.shop_link_3_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.shop_link_3_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.shop_link_4_text != blank %}
+            <a href="{{ block.settings.shop_link_4_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.shop_link_4_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="ai-savor-footer-column-{{ ai_gen_id }}">
+        {% if block.settings.ask_heading != blank %}
+          <h3 class="ai-savor-footer-heading-{{ ai_gen_id }}">{{ block.settings.ask_heading }}</h3>
+        {% endif %}
+        <div class="ai-savor-footer-links-{{ ai_gen_id }}">
+          {% if block.settings.ask_link_1_text != blank %}
+            <a href="{{ block.settings.ask_link_1_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.ask_link_1_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.ask_link_2_text != blank %}
+            <a href="{{ block.settings.ask_link_2_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.ask_link_2_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.ask_link_3_text != blank %}
+            <a href="{{ block.settings.ask_link_3_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.ask_link_3_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.ask_link_4_text != blank %}
+            <a href="{{ block.settings.ask_link_4_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.ask_link_4_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="ai-savor-footer-column-{{ ai_gen_id }}">
+        {% if block.settings.connect_heading != blank %}
+          <h3 class="ai-savor-footer-heading-{{ ai_gen_id }}">{{ block.settings.connect_heading }}</h3>
+        {% endif %}
+        <div class="ai-savor-footer-links-{{ ai_gen_id }}">
+          {% if block.settings.connect_link_1_text != blank %}
+            <a href="{{ block.settings.connect_link_1_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.connect_link_1_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.connect_link_2_text != blank %}
+            <a href="{{ block.settings.connect_link_2_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.connect_link_2_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.connect_link_3_text != blank %}
+            <a href="{{ block.settings.connect_link_3_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.connect_link_3_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.connect_link_4_text != blank %}
+            <a href="{{ block.settings.connect_link_4_url }}" class="ai-savor-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.connect_link_4_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="ai-savor-footer-column-{{ ai_gen_id }}">
+        <div class="ai-savor-footer-newsletter-{{ ai_gen_id }}">
+          {% if block.settings.newsletter_heading != blank %}
+            <h3 class="ai-savor-footer-newsletter-heading-{{ ai_gen_id }}">{{ block.settings.newsletter_heading }}</h3>
+          {% endif %}
+          <div class="ai-savor-footer-input-wrapper-{{ ai_gen_id }}">
+            <input
+              type="email"
+              class="ai-savor-footer-input-{{ ai_gen_id }}"
+              placeholder="{{ block.settings.input_placeholder }}"
+              aria-label="Email address"
+            >
+            <button
+              type="button"
+              class="ai-savor-footer-submit-{{ ai_gen_id }}"
+              aria-label="Subscribe"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-savor-footer-copyright-{{ ai_gen_id }}">
+      {{ block.settings.copyright_text }}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Savor footer",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "horizontal_padding",
+      "label": "Horizontal padding",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Column gap",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "copyright_spacing",
+      "label": "Copyright top spacing",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile top padding",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile bottom padding",
+      "min": 20,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_horizontal_padding",
+      "label": "Mobile horizontal padding",
+      "min": 15,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "tablet_row_gap",
+      "label": "Tablet row gap",
+      "min": 30,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_column_gap",
+      "label": "Mobile column gap",
+      "min": 30,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Links",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Input border",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "placeholder_color",
+      "label": "Placeholder",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "copyright_color",
+      "label": "Copyright",
+      "default": "#999999"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "heading_weight",
+      "label": "Heading weight",
+      "min": 400,
+      "max": 900,
+      "step": 100,
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "Letter spacing",
+      "min": 0,
+      "max": 2,
+      "step": 0.5,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "label": "Heading bottom spacing",
+      "min": 15,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "link_size",
+      "label": "Link size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "link_weight",
+      "label": "Link weight",
+      "min": 400,
+      "max": 600,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "link_gap",
+      "label": "Link spacing",
+      "min": 8,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Shop column"
+    },
+    {
+      "type": "text",
+      "id": "shop_heading",
+      "label": "Heading",
+      "default": "SHOP"
+    },
+    {
+      "type": "text",
+      "id": "shop_link_1_text",
+      "label": "Link 1 text",
+      "default": "Barbecue"
+    },
+    {
+      "type": "url",
+      "id": "shop_link_1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "shop_link_2_text",
+      "label": "Link 2 text",
+      "default": "Dipping"
+    },
+    {
+      "type": "url",
+      "id": "shop_link_2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "shop_link_3_text",
+      "label": "Link 3 text",
+      "default": "Gifts"
+    },
+    {
+      "type": "url",
+      "id": "shop_link_3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "shop_link_4_text",
+      "label": "Link 4 text",
+      "default": "Merch"
+    },
+    {
+      "type": "url",
+      "id": "shop_link_4_url",
+      "label": "Link 4 URL"
+    },
+    {
+      "type": "header",
+      "content": "Ask column"
+    },
+    {
+      "type": "text",
+      "id": "ask_heading",
+      "label": "Heading",
+      "default": "ASK"
+    },
+    {
+      "type": "text",
+      "id": "ask_link_1_text",
+      "label": "Link 1 text",
+      "default": "Shipping"
+    },
+    {
+      "type": "url",
+      "id": "ask_link_1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "ask_link_2_text",
+      "label": "Link 2 text",
+      "default": "Returns"
+    },
+    {
+      "type": "url",
+      "id": "ask_link_2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "ask_link_3_text",
+      "label": "Link 3 text",
+      "default": "FAQ"
+    },
+    {
+      "type": "url",
+      "id": "ask_link_3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "ask_link_4_text",
+      "label": "Link 4 text",
+      "default": "About us"
+    },
+    {
+      "type": "url",
+      "id": "ask_link_4_url",
+      "label": "Link 4 URL"
+    },
+    {
+      "type": "header",
+      "content": "Connect column"
+    },
+    {
+      "type": "text",
+      "id": "connect_heading",
+      "label": "Heading",
+      "default": "CONNECT"
+    },
+    {
+      "type": "text",
+      "id": "connect_link_1_text",
+      "label": "Link 1 text",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "connect_link_1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "connect_link_2_text",
+      "label": "Link 2 text",
+      "default": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "connect_link_2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "connect_link_3_text",
+      "label": "Link 3 text",
+      "default": "YouTube"
+    },
+    {
+      "type": "url",
+      "id": "connect_link_3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "connect_link_4_text",
+      "label": "Link 4 text",
+      "default": "TikTok"
+    },
+    {
+      "type": "url",
+      "id": "connect_link_4_url",
+      "label": "Link 4 URL"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Heading",
+      "default": "WE SEND TASTY EMAILS"
+    },
+    {
+      "type": "range",
+      "id": "newsletter_heading_size",
+      "label": "Heading size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "text",
+      "id": "input_placeholder",
+      "label": "Placeholder",
+      "default": "Email address"
+    },
+    {
+      "type": "range",
+      "id": "input_size",
+      "label": "Input size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "input_weight",
+      "label": "Input weight",
+      "min": 400,
+      "max": 600,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "input_padding",
+      "label": "Input padding",
+      "min": 8,
+      "max": 16,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "arrow_size",
+      "label": "Arrow size",
+      "min": 16,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "arrow_stroke",
+      "label": "Arrow stroke",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "Copyright"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "© 2026 Savor, Powered by Shopify"
+    },
+    {
+      "type": "range",
+      "id": "copyright_size",
+      "label": "Copyright size",
+      "min": 10,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "Savor footer"
+    }
+  ]
+}
+{% endschema %}
