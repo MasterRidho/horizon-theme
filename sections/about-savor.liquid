@@ -1,0 +1,484 @@
+<div class="about-savor" style="background-color: {{ section.settings.background_color }}; padding: {{ section.settings.padding_atas }}px 0 {{ section.settings.padding_bawah }}px;">
+  <div class="about-savor__container">
+
+    {% comment %} KOLOM KIRI - Tentang & Foto {% endcomment %}
+    <div class="about-savor__left">
+      <div class="about-savor__brand-text">
+        <h2 class="about-savor__title" style="color: {{ section.settings.warna_judul }};">
+          {{ section.settings.judul }}
+        </h2>
+        <div class="about-savor__desc" style="color: {{ section.settings.warna_teks }};">
+          {{ section.settings.deskripsi }}
+        </div>
+      </div>
+
+      {% if section.settings.foto_utama != blank %}
+        <div class="about-savor__photo">
+          <img src="{{ section.settings.foto_utama | image_url: width: 500 }}"
+               alt="{{ section.settings.judul }}"
+               loading="lazy">
+        </div>
+      {% else %}
+        <div class="about-savor__photo about-savor__photo--placeholder">
+          <div class="about-savor__placeholder-img">📸 Upload foto di sini</div>
+        </div>
+      {% endif %}
+    </div>
+
+    {% comment %} KOLOM TENGAH - Foto Produk & Founder {% endcomment %}
+    <div class="about-savor__middle">
+      {% if section.settings.foto_produk != blank %}
+        <div class="about-savor__product-photo">
+          <img src="{{ section.settings.foto_produk | image_url: width: 400 }}"
+               alt="Foto Produk"
+               loading="lazy">
+        </div>
+      {% else %}
+        <div class="about-savor__product-photo about-savor__photo--placeholder">
+          <div class="about-savor__placeholder-img">🍜 Upload foto produk</div>
+        </div>
+      {% endif %}
+
+      <div class="about-savor__founder">
+        {% if section.settings.foto_founder != blank %}
+          <img src="{{ section.settings.foto_founder | image_url: width: 200 }}"
+               alt="Founder"
+               class="about-savor__founder-img"
+               loading="lazy">
+        {% endif %}
+        <div class="about-savor__founder-text">
+          <h3 style="color: {{ section.settings.warna_judul }};">
+            {{ section.settings.founder_title }}
+          </h3>
+          <p style="color: {{ section.settings.warna_teks }};">
+            {{ section.settings.founder_desc }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    {% comment %} KOLOM KANAN - Visi Misi & Bahan {% endcomment %}
+    <div class="about-savor__right">
+
+      <div class="about-savor__visi-misi">
+        <h3 style="color: {{ section.settings.warna_judul }};">
+          {{ section.settings.visimisi_title }}
+        </h3>
+        <ul style="color: {{ section.settings.warna_teks }};">
+          {% if section.settings.visimisi_1 != blank %}
+            <li>✓ {{ section.settings.visimisi_1 }}</li>
+          {% endif %}
+          {% if section.settings.visimisi_2 != blank %}
+            <li>✓ {{ section.settings.visimisi_2 }}</li>
+          {% endif %}
+          {% if section.settings.visimisi_3 != blank %}
+            <li>✓ {{ section.settings.visimisi_3 }}</li>
+          {% endif %}
+        </ul>
+        {% if section.settings.foto_visimisi != blank %}
+          <img src="{{ section.settings.foto_visimisi | image_url: width: 300 }}"
+               alt="Visi Misi"
+               class="about-savor__visimisi-img"
+               loading="lazy">
+        {% endif %}
+      </div>
+
+      <div class="about-savor__materials">
+        <h3 style="color: {{ section.settings.warna_judul }};">
+          {{ section.settings.bahan_title }}
+        </h3>
+        <div class="about-savor__materials-grid">
+          {% if section.settings.bahan_1 != blank %}
+            <div class="about-savor__material-item" style="color: {{ section.settings.warna_teks }};">
+              {% if section.settings.foto_bahan_1 != blank %}
+                <img src="{{ section.settings.foto_bahan_1 | image_url: width: 80 }}" alt="{{ section.settings.bahan_1 }}">
+              {% else %}
+                <div class="about-savor__bahan-icon">🌶️</div>
+              {% endif %}
+              <span>{{ section.settings.bahan_1 }}</span>
+            </div>
+          {% endif %}
+          {% if section.settings.bahan_2 != blank %}
+            <div class="about-savor__material-item" style="color: {{ section.settings.warna_teks }};">
+              {% if section.settings.foto_bahan_2 != blank %}
+                <img src="{{ section.settings.foto_bahan_2 | image_url: width: 80 }}" alt="{{ section.settings.bahan_2 }}">
+              {% else %}
+                <div class="about-savor__bahan-icon">🧄</div>
+              {% endif %}
+              <span>{{ section.settings.bahan_2 }}</span>
+            </div>
+          {% endif %}
+          {% if section.settings.bahan_3 != blank %}
+            <div class="about-savor__material-item" style="color: {{ section.settings.warna_teks }};">
+              {% if section.settings.foto_bahan_3 != blank %}
+                <img src="{{ section.settings.foto_bahan_3 | image_url: width: 80 }}" alt="{{ section.settings.bahan_3 }}">
+              {% else %}
+                <div class="about-savor__bahan-icon">🌿</div>
+              {% endif %}
+              <span>{{ section.settings.bahan_3 }}</span>
+            </div>
+          {% endif %}
+          {% if section.settings.bahan_4 != blank %}
+            <div class="about-savor__material-item" style="color: {{ section.settings.warna_teks }};">
+              {% if section.settings.foto_bahan_4 != blank %}
+                <img src="{{ section.settings.foto_bahan_4 | image_url: width: 80 }}" alt="{{ section.settings.bahan_4 }}">
+              {% else %}
+                <div class="about-savor__bahan-icon">🧂</div>
+              {% endif %}
+              <span>{{ section.settings.bahan_4 }}</span>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .about-savor {
+    width: 100%;
+  }
+
+  .about-savor__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  /* KIRI */
+  .about-savor__title {
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .about-savor__desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .about-savor__photo img,
+  .about-savor__product-photo img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .about-savor__photo--placeholder {
+    background: #e0e0e0;
+    border-radius: 8px;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-savor__placeholder-img {
+    color: #888;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* TENGAH */
+  .about-savor__middle {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .about-savor__founder {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: rgba(0,0,0,0.05);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .about-savor__founder-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .about-savor__founder-text h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .about-savor__founder-text p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  /* KANAN */
+  .about-savor__visi-misi {
+    margin-bottom: 24px;
+  }
+
+  .about-savor__visi-misi h3,
+  .about-savor__materials h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .about-savor__visi-misi ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+  }
+
+  .about-savor__visi-misi ul li {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    padding-left: 4px;
+  }
+
+  .about-savor__visimisi-img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    max-height: 150px;
+  }
+
+  /* BAHAN */
+  .about-savor__materials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .about-savor__material-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 0.75rem;
+    gap: 6px;
+  }
+
+  .about-savor__material-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .about-savor__bahan-icon {
+    font-size: 2rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-savor__container {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Tentang Kami",
+  "class": "section-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Warna & Jarak"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Warna Background",
+      "default": "#f5ede0"
+    },
+    {
+      "type": "color",
+      "id": "warna_judul",
+      "label": "Warna Judul",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "warna_teks",
+      "label": "Warna Teks",
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "range",
+      "id": "padding_atas",
+      "label": "Jarak Atas",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bawah",
+      "label": "Jarak Bawah",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "header",
+      "content": "Kolom Kiri - Brand"
+    },
+    {
+      "type": "text",
+      "id": "judul",
+      "label": "Judul",
+      "default": "Tentang Savor"
+    },
+    {
+      "type": "richtext",
+      "id": "deskripsi",
+      "label": "Deskripsi Brand",
+      "default": "<p>Savor adalah filosofi brand yang menghadirkan cita rasa autentik dengan bahan-bahan pilihan berkualitas tinggi. Kami percaya makanan yang baik dimulai dari bahan yang jujur.</p><p>Produk kami dibuat dengan standar kualitas tertinggi menggunakan rempah-rempah lokal pilihan dan teknik pembuatan yang telah teruji.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto_utama",
+      "label": "Foto Utama (keluarga/tim)"
+    },
+    {
+      "type": "header",
+      "content": "Kolom Tengah - Produk & Founder"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto_produk",
+      "label": "Foto Produk"
+    },
+    {
+      "type": "text",
+      "id": "founder_title",
+      "label": "Judul Founder",
+      "default": "Founder's Story"
+    },
+    {
+      "type": "textarea",
+      "id": "founder_desc",
+      "label": "Cerita Founder",
+      "default": "Berawal dari kecintaan terhadap kuliner Indonesia, founder kami menciptakan produk yang membawa cita rasa rumahan ke meja makan Anda."
+    },
+    {
+      "type": "image_picker",
+      "id": "foto_founder",
+      "label": "Foto Founder"
+    },
+    {
+      "type": "header",
+      "content": "Kolom Kanan - Visi Misi"
+    },
+    {
+      "type": "text",
+      "id": "visimisi_title",
+      "label": "Judul Visi Misi",
+      "default": "Visi & Misi"
+    },
+    {
+      "type": "text",
+      "id": "visimisi_1",
+      "label": "Poin Visi/Misi 1",
+      "default": "Menghadirkan produk dengan bahan alami berkualitas tinggi"
+    },
+    {
+      "type": "text",
+      "id": "visimisi_2",
+      "label": "Poin Visi/Misi 2",
+      "default": "Mendukung petani lokal dan bahan-bahan sustainability"
+    },
+    {
+      "type": "text",
+      "id": "visimisi_3",
+      "label": "Poin Visi/Misi 3",
+      "default": "Memberikan pengalaman kuliner terbaik untuk keluarga Indonesia"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto_visimisi",
+      "label": "Foto Visi Misi"
+    },
+    {
+      "type": "header",
+      "content": "Bahan-Bahan Utama"
+    },
+    {
+      "type": "text",
+      "id": "bahan_title",
+      "label": "Judul Bahan",
+      "default": "Our Materials"
+    },
+    {
+      "type": "text",
+      "id": "bahan_1",
+      "label": "Bahan 1",
+      "default": "Cabe Merah Pilihan"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto_bahan_1",
+      "label": "Foto Bahan 1"
+    },
+    {
+      "type": "text",
+      "id": "bahan_2",
+      "label": "Bahan 2",
+      "default": "Bawang Putih"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto_bahan_2",
+      "label": "Foto Bahan 2"
+    },
+    {
+      "type": "text",
+      "id": "bahan_3",
+      "label": "Bahan 3",
+      "default": "Rempah Lokal"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto_bahan_3",
+      "label": "Foto Bahan 3"
+    },
+    {
+      "type": "text",
+      "id": "bahan_4",
+      "label": "Bahan 4",
+      "default": "Garam Laut"
+    },
+    {
+      "type": "image_picker",
+      "id": "foto_bahan_4",
+      "label": "Foto Bahan 4"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tentang Kami",
+      "category": "Tentang"
+    }
+  ]
+}
+{% endschema %}

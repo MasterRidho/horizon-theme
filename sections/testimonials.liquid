@@ -1,0 +1,702 @@
+{% comment %}
+  Section: Testimonial / Ulasan Pelanggan
+  Menampilkan review panjang dari pelanggan dengan foto, nama, rating bintang,
+  dan badge verifikasi pembelian.
+{% endcomment %}
+
+<div
+  class="testimonials-section"
+  style="
+    background-color: {{ section.settings.background_color | default: 'transparent' }};
+    padding: {{ section.settings.padding_atas }}px 0 {{ section.settings.padding_bawah }}px;
+  "
+>
+  <div class="testimonials-section__container">
+
+    {% comment %} Header {% endcomment %}
+    <div class="testimonials-section__header">
+      {% if section.settings.badge != blank %}
+        <span
+          class="testimonials-section__badge"
+          style="background-color: {{ section.settings.warna_aksen }}; color: {{ section.settings.warna_judul }};"
+        >
+          {{ section.settings.badge }}
+        </span>
+      {% endif %}
+      {% if section.settings.judul != blank %}
+        <h2 class="testimonials-section__title" style="color: {{ section.settings.warna_judul }};">
+          {{ section.settings.judul }}
+        </h2>
+      {% endif %}
+      {% if section.settings.subjudul != blank %}
+        <p class="testimonials-section__subtitle" style="color: {{ section.settings.warna_teks }};">
+          {{ section.settings.subjudul }}
+        </p>
+      {% endif %}
+
+      {% comment %} Statistik ringkasan rating {% endcomment %}
+      {% if section.settings.tampilkan_statistik %}
+        <div class="testimonials-section__stats">
+          <div class="testimonials-section__stat">
+            <span class="testimonials-section__stat-number" style="color: {{ section.settings.warna_aksen }};">
+              {{ section.settings.rating_rata }}
+            </span>
+            <div class="testimonials-section__stars-row" aria-label="Rating {{ section.settings.rating_rata }} dari 5 bintang">
+              {% for i in (1..5) %}
+                <svg class="testimonials-section__star testimonials-section__star--filled" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="{{ section.settings.warna_aksen }}" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              {% endfor %}
+            </div>
+            <span class="testimonials-section__stat-label" style="color: {{ section.settings.warna_teks }};">
+              dari {{ section.settings.total_ulasan }} ulasan terverifikasi
+            </span>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    {% comment %} Grid Testimonial {% endcomment %}
+    {% if section.blocks.size > 0 %}
+      <div
+        class="testimonials-section__grid testimonials-section__grid--{{ section.settings.kolom }}"
+      >
+        {% for block in section.blocks %}
+          {% if block.type == 'testimoni' %}
+            <article
+              class="testimonials-section__card{% if block.settings.featured %} testimonials-section__card--featured{% endif %}"
+              style="background-color: {{ section.settings.warna_kartu }}; border-color: {{ section.settings.warna_border }};"
+              {{ block.shopify_attributes }}
+            >
+              {% comment %} Rating bintang {% endcomment %}
+              <div class="testimonials-section__stars" aria-label="Rating {{ block.settings.rating }} bintang">
+                {% for i in (1..5) %}
+                  <svg
+                    class="testimonials-section__star{% if i <= block.settings.rating %} testimonials-section__star--filled{% endif %}"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="{% if i <= block.settings.rating %}{{ section.settings.warna_aksen }}{% else %}#d0d0d0{% endif %}"
+                    aria-hidden="true"
+                  >
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                  </svg>
+                {% endfor %}
+              </div>
+
+              {% comment %} Judul ulasan {% endcomment %}
+              {% if block.settings.judul_ulasan != blank %}
+                <h3
+                  class="testimonials-section__review-title"
+                  style="color: {{ section.settings.warna_judul }};"
+                >
+                  "{{ block.settings.judul_ulasan }}"
+                </h3>
+              {% endif %}
+
+              {% comment %} Isi ulasan {% endcomment %}
+              <blockquote
+                class="testimonials-section__review-body"
+                style="color: {{ section.settings.warna_teks }};"
+              >
+                {{ block.settings.ulasan }}
+              </blockquote>
+
+              {% comment %} Foto produk yang dibeli (opsional) {% endcomment %}
+              {% if block.settings.foto_produk != blank %}
+                <div class="testimonials-section__product-photo">
+                  <img
+                    src="{{ block.settings.foto_produk | image_url: width: 300 }}"
+                    alt="Foto produk dari {{ block.settings.nama }}"
+                    width="300"
+                    height="200"
+                    loading="lazy"
+                  >
+                </div>
+              {% endif %}
+
+              {% comment %} Info reviewer {% endcomment %}
+              <footer class="testimonials-section__reviewer">
+                {% if block.settings.foto_reviewer != blank %}
+                  <img
+                    src="{{ block.settings.foto_reviewer | image_url: width: 80 }}"
+                    alt="{{ block.settings.nama }}"
+                    width="40"
+                    height="40"
+                    loading="lazy"
+                    class="testimonials-section__avatar"
+                  >
+                {% else %}
+                  <div
+                    class="testimonials-section__avatar testimonials-section__avatar--initials"
+                    style="background-color: {{ section.settings.warna_aksen }}; color: {{ section.settings.warna_judul }};"
+                    aria-hidden="true"
+                  >
+                    {{ block.settings.nama | slice: 0, 1 | upcase }}
+                  </div>
+                {% endif %}
+
+                <div class="testimonials-section__reviewer-info">
+                  <span
+                    class="testimonials-section__reviewer-name"
+                    style="color: {{ section.settings.warna_judul }};"
+                  >
+                    {{ block.settings.nama }}
+                  </span>
+                  <span
+                    class="testimonials-section__reviewer-meta"
+                    style="color: {{ section.settings.warna_teks }};"
+                  >
+                    {% if block.settings.lokasi != blank %}{{ block.settings.lokasi }}{% endif %}
+                    {% if block.settings.lokasi != blank and block.settings.tanggal != blank %} · {% endif %}
+                    {% if block.settings.tanggal != blank %}{{ block.settings.tanggal }}{% endif %}
+                  </span>
+                  {% if block.settings.terverifikasi %}
+                    <span
+                      class="testimonials-section__verified"
+                      title="Pembelian Terverifikasi"
+                      style="color: {{ section.settings.warna_aksen }};"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                      </svg>
+                      Pembelian Terverifikasi
+                    </span>
+                  {% endif %}
+                </div>
+              </footer>
+
+              {% comment %} Produk yang diulas {% endcomment %}
+              {% if block.settings.nama_produk != blank %}
+                <div
+                  class="testimonials-section__product-tag"
+                  style="background-color: rgba(0,0,0,0.05); color: {{ section.settings.warna_teks }};"
+                >
+                  🛒 {{ block.settings.nama_produk }}
+                </div>
+              {% endif %}
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="text-align:center; opacity:0.5; color: {{ section.settings.warna_teks }};">
+        Tambahkan testimoni melalui editor tema.
+      </p>
+    {% endif %}
+
+    {% comment %} CTA bawah {% endcomment %}
+    {% if section.settings.cta_teks != blank and section.settings.cta_url != blank %}
+      <div class="testimonials-section__cta">
+        <a
+          href="{{ section.settings.cta_url }}"
+          class="testimonials-section__cta-btn"
+          style="background-color: {{ section.settings.warna_aksen }}; color: {{ section.settings.warna_judul }};"
+        >
+          {{ section.settings.cta_teks }}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<style>
+  .testimonials-section {
+    width: 100%;
+  }
+
+  .testimonials-section__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header */
+  .testimonials-section__header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .testimonials-section__badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+
+  .testimonials-section__title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+
+  .testimonials-section__subtitle {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin: 0 0 24px;
+  }
+
+  /* Stats */
+  .testimonials-section__stats {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .testimonials-section__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .testimonials-section__stat-number {
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .testimonials-section__stars-row {
+    display: flex;
+    gap: 2px;
+  }
+
+  .testimonials-section__stat-label {
+    font-size: 0.8rem;
+    opacity: 0.7;
+  }
+
+  /* Grid */
+  .testimonials-section__grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  .testimonials-section__grid--1 { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto; }
+  .testimonials-section__grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .testimonials-section__grid--3 { grid-template-columns: repeat(3, 1fr); }
+
+  @media (max-width: 768px) {
+    .testimonials-section__grid--2,
+    .testimonials-section__grid--3 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .testimonials-section__grid--3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Card */
+  .testimonials-section__card {
+    border: 1px solid;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .testimonials-section__card:hover {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .testimonials-section__card--featured {
+    grid-column: span 1;
+    background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6)) !important;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+  }
+
+  /* Stars */
+  .testimonials-section__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  /* Review title */
+  .testimonials-section__review-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  /* Review body */
+  .testimonials-section__review-body {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin: 0;
+    opacity: 0.85;
+    flex: 1;
+  }
+
+  /* Product photo */
+  .testimonials-section__product-photo img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  /* Reviewer */
+  .testimonials-section__reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .testimonials-section__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .testimonials-section__avatar--initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .testimonials-section__reviewer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .testimonials-section__reviewer-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .testimonials-section__reviewer-meta {
+    font-size: 0.75rem;
+    opacity: 0.65;
+  }
+
+  .testimonials-section__verified {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  /* Product tag */
+  .testimonials-section__product-tag {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    width: fit-content;
+  }
+
+  /* CTA */
+  .testimonials-section__cta {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .testimonials-section__cta-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .testimonials-section__cta-btn:hover {
+    opacity: 0.85;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Testimoni Pelanggan",
+  "class": "section-wrapper",
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "testimoni",
+      "name": "Testimoni",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating Bintang",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "judul_ulasan",
+          "label": "Judul Ulasan",
+          "default": "Produk terenak yang pernah saya coba!"
+        },
+        {
+          "type": "richtext",
+          "id": "ulasan",
+          "label": "Isi Ulasan",
+          "default": "<p>Saya sudah coba banyak produk sejenis, tapi Savor benar-benar berbeda. Rasanya autentik, tidak terlalu asin, dan aroma rempahnya luar biasa. Cocok banget untuk masak sehari-hari maupun acara keluarga.</p>"
+        },
+        {
+          "type": "text",
+          "id": "nama",
+          "label": "Nama Pelanggan",
+          "default": "Budi Santoso"
+        },
+        {
+          "type": "text",
+          "id": "lokasi",
+          "label": "Kota / Lokasi",
+          "default": "Jakarta"
+        },
+        {
+          "type": "text",
+          "id": "tanggal",
+          "label": "Tanggal Ulasan",
+          "default": "Juni 2025"
+        },
+        {
+          "type": "text",
+          "id": "nama_produk",
+          "label": "Produk yang Diulas",
+          "default": "Sambal Matah Premium"
+        },
+        {
+          "type": "checkbox",
+          "id": "terverifikasi",
+          "label": "Tandai sebagai Pembelian Terverifikasi",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Tampilkan sebagai Unggulan",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "foto_reviewer",
+          "label": "Foto Profil Reviewer"
+        },
+        {
+          "type": "image_picker",
+          "id": "foto_produk",
+          "label": "Foto Produk (opsional)"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Konten"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Label (Badge)",
+      "default": "Ulasan Pelanggan"
+    },
+    {
+      "type": "text",
+      "id": "judul",
+      "label": "Judul Section",
+      "default": "Apa Kata Mereka?"
+    },
+    {
+      "type": "textarea",
+      "id": "subjudul",
+      "label": "Sub Judul",
+      "default": "Ribuan pelanggan setia telah merasakan kelezatan produk Savor."
+    },
+    {
+      "type": "header",
+      "content": "Statistik Rating"
+    },
+    {
+      "type": "checkbox",
+      "id": "tampilkan_statistik",
+      "label": "Tampilkan Ringkasan Rating",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rating_rata",
+      "label": "Nilai Rating (mis: 4.9)",
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "total_ulasan",
+      "label": "Total Ulasan (mis: 1.200+)",
+      "default": "1.200+"
+    },
+    {
+      "type": "header",
+      "content": "Tata Letak"
+    },
+    {
+      "type": "select",
+      "id": "kolom",
+      "label": "Jumlah Kolom",
+      "options": [
+        { "value": "1", "label": "1 Kolom" },
+        { "value": "2", "label": "2 Kolom" },
+        { "value": "3", "label": "3 Kolom" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "header",
+      "content": "Warna"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Warna Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "warna_kartu",
+      "label": "Warna Background Kartu",
+      "default": "#fafaf8"
+    },
+    {
+      "type": "color",
+      "id": "warna_judul",
+      "label": "Warna Judul",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "warna_teks",
+      "label": "Warna Teks",
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "color",
+      "id": "warna_aksen",
+      "label": "Warna Aksen (bintang, badge)",
+      "default": "#f5c842"
+    },
+    {
+      "type": "color",
+      "id": "warna_border",
+      "label": "Warna Border Kartu",
+      "default": "#ebebeb"
+    },
+    {
+      "type": "header",
+      "content": "Tombol (Opsional)"
+    },
+    {
+      "type": "text",
+      "id": "cta_teks",
+      "label": "Teks Tombol",
+      "default": "Lihat Semua Ulasan"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link Tombol"
+    },
+    {
+      "type": "header",
+      "content": "Jarak"
+    },
+    {
+      "type": "range",
+      "id": "padding_atas",
+      "label": "Jarak Atas",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bawah",
+      "label": "Jarak Bawah",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimoni Pelanggan",
+      "category": "Sosial",
+      "settings": {
+        "kolom": "3"
+      },
+      "blocks": [
+        {
+          "type": "testimoni",
+          "settings": {
+            "rating": 5,
+            "judul_ulasan": "Beli lagi dan lagi!",
+            "ulasan": "<p>Sudah lebih dari 6 bulan saya jadi pelanggan setia Savor. Kualitasnya konsisten dan pengirimannya selalu cepat. Highly recommended untuk semua pecinta kuliner Indonesia!</p>",
+            "nama": "Dewi Rahayu",
+            "lokasi": "Surabaya",
+            "tanggal": "Juli 2025",
+            "nama_produk": "Sambal Bawang Crispy",
+            "terverifikasi": true
+          }
+        },
+        {
+          "type": "testimoni",
+          "settings": {
+            "rating": 5,
+            "judul_ulasan": "Anak-anak pun suka!",
+            "ulasan": "<p>Awalnya ragu karena anak saya susah makan. Tapi begitu ditambahkan bumbu Savor, langsung habis! Bahannya aman dan tidak ada MSG berlebihan. Terima kasih Savor!</p>",
+            "nama": "Rina Kusuma",
+            "lokasi": "Bandung",
+            "tanggal": "Mei 2025",
+            "nama_produk": "Bumbu Rendang Instant",
+            "terverifikasi": true
+          }
+        },
+        {
+          "type": "testimoni",
+          "settings": {
+            "rating": 5,
+            "judul_ulasan": "Rasa rumahan yang sesungguhnya",
+            "ulasan": "<p>Tinggal di luar negeri membuat saya kangen masakan Indonesia. Produk Savor benar-benar menyelamatkan! Rasanya persis seperti masakan ibu di rumah. Saya bahkan order dalam jumlah besar untuk stok 3 bulan.</p>",
+            "nama": "Ahmad Fauzi",
+            "lokasi": "Diaspora - Belanda",
+            "tanggal": "April 2025",
+            "nama_produk": "Bumbu Nasi Goreng",
+            "terverifikasi": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

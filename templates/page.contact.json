@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */{
   "sections": {
+    "contact_rich_section": {
+      "type": "contact-rich",
+      "settings": {
+        "badge": "Hubungi Kami",
+        "judul": "Ada yang Bisa Kami Bantu?",
+        "subjudul": "Tim kami siap membantu kamu dari Senin–Sabtu. Rata-rata respon dalam 1 jam.",
+        "whatsapp_number": "+6281234567890",
+        "whatsapp_jam": "Respon cepat dalam 1 jam",
+        "email": "hello@savor.id",
+        "jam_judul": "Jam Operasional",
+        "jam_senin_jumat": "08.00 – 17.00 WIB",
+        "jam_sabtu": "09.00 – 14.00 WIB",
+        "jam_minggu": "Libur",
+        "alamat": "Jl. Rempah Nusantara No. 12, Jakarta Selatan, DKI Jakarta 12345",
+        "form_judul": "Kirim Pesan ke Kami",
+        "tombol_kirim": "Kirim Pesan",
+        "background_color": "#f9f6f2",
+        "warna_kartu": "#ffffff",
+        "warna_judul": "#1a1a1a",
+        "warna_teks": "#3a3a3a",
+        "warna_aksen": "#B3071C",
+        "warna_border": "#e8e8e8",
+        "padding_atas": 64,
+        "padding_bawah": 64
+      }
+    },
     "main": {
       "type": "main-page",
       "blocks": {
@@ -139,6 +165,7 @@
     }
   },
   "order": [
+    "contact_rich_section",
     "main",
     "form"
   ]

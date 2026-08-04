@@ -1,0 +1,460 @@
+{% comment %}
+  Section: Promo Landing — Sesuai tema Savor
+  Background putih/krem, aksen merah #B3071C, font Barlow Condensed
+{% endcomment %}
+
+<style>
+  #promo-tw-{{ section.id }} {
+    font-family: var(--font-heading--family, 'Barlow Condensed', sans-serif);
+  }
+  #promo-tw-{{ section.id }} p,
+  #promo-tw-{{ section.id }} span,
+  #promo-tw-{{ section.id }} a,
+  #promo-tw-{{ section.id }} button {
+    font-family: var(--font-body--family, 'Barlow Condensed', sans-serif);
+  }
+
+  @keyframes ptw-slidein {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes ptw-cardin {
+    from { opacity:0; transform:translateY(32px) scale(.98); }
+    to   { opacity:1; transform:translateY(0) scale(1); }
+  }
+  @keyframes ptw-badgepulse {
+    0%,100% { transform:scale(1); }
+    50%      { transform:scale(1.04); }
+  }
+  @keyframes ptw-dotblink {
+    0%,100% { opacity:1; } 50% { opacity:.3; }
+  }
+  @keyframes ptw-numflip {
+    from { opacity:0; transform:translateY(-40%) scale(1.15); }
+    to   { opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .ptw-hero    { animation: ptw-slidein .7s ease-out both; }
+  .ptw-badge   { animation: ptw-badgepulse 2s ease-in-out infinite; }
+  .ptw-dot     { animation: ptw-dotblink 1.2s ease-in-out infinite; }
+  .ptw-card    { opacity:0; }
+  .ptw-card.in { animation: ptw-cardin .6s ease-out forwards; }
+  .ptw-numflip { animation: ptw-numflip .3s ease-out; }
+  .ptw-copyok  { opacity:0; transition:opacity .3s; pointer-events:none; }
+  .ptw-copyok.show { opacity:1; }
+
+  .ptw-btn-primary {
+    display:inline-flex; align-items:center; gap:10px;
+    background:#B3071C; color:#fff;
+    font-size:1rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+    padding:15px 36px; border-radius:6px; text-decoration:none;
+    border:2px solid #B3071C; transition:background .2s, transform .2s, box-shadow .2s;
+  }
+  .ptw-btn-primary:hover {
+    background:#8f0516; transform:translateY(-2px);
+    box-shadow:0 8px 24px rgba(179,7,28,.3);
+  }
+  .ptw-btn-outline {
+    display:inline-flex; align-items:center; gap:8px;
+    background:transparent; color:#B3071C;
+    font-size:1rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+    padding:15px 36px; border-radius:6px; text-decoration:none;
+    border:2px solid #B3071C; transition:background .2s, color .2s;
+  }
+  .ptw-btn-outline:hover { background:#B3071C; color:#fff; }
+
+  .ptw-card-inner {
+    background:#fff; border:1px solid #e8e2db; border-radius:12px;
+    overflow:hidden; transition:transform .3s, box-shadow .3s;
+    height:100%; display:flex; flex-direction:column;
+  }
+  .ptw-card-inner:hover {
+    transform:translateY(-6px);
+    box-shadow:0 20px 48px rgba(0,0,0,.12);
+  }
+  .ptw-card-inner.featured {
+    border-color:#B3071C; border-width:2px;
+  }
+  .ptw-cd-box {
+    background:#fff; border:1px solid #e8e2db; border-radius:10px;
+    width:76px; height:76px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:2px;
+  }
+
+  @media (max-width:768px) {
+    .ptw-grid { grid-template-columns:1fr !important; }
+    .ptw-hero h1 { font-size:clamp(2.4rem,10vw,3.5rem) !important; }
+  }
+</style>
+
+<section id="promo-tw-{{ section.id }}" style="background:#f5f0eb;">
+
+  {% comment %} ===== HERO BANNER ===== {% endcomment %}
+  <div style="background:#B3071C; padding:80px 24px 64px; text-align:center; position:relative; overflow:hidden;">
+    {% comment %} Dekorasi titik-titik {% endcomment %}
+    <div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;"></div>
+
+    <div class="ptw-hero" style="position:relative;z-index:1;max-width:800px;margin:0 auto;">
+
+      {% if section.settings.badge_promo != blank %}
+        <div style="display:flex;justify-content:center;margin-bottom:20px;">
+          <span class="ptw-badge" style="display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 18px;border-radius:100px;border:1px solid rgba(255,255,255,.2);">
+            <span class="ptw-dot" style="display:inline-block;width:7px;height:7px;background:#fff;border-radius:50%;flex-shrink:0;"></span>
+            {{ section.settings.badge_promo }}
+          </span>
+        </div>
+      {% endif %}
+
+      {% if section.settings.judul != blank %}
+        <h1 style="color:#fff;font-size:clamp(3rem,7vw,5.5rem);font-weight:900;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 18px;">
+          {{ section.settings.judul }}
+        </h1>
+      {% endif %}
+
+      {% if section.settings.subjudul != blank %}
+        <p style="color:rgba(255,255,255,.75);font-size:1.1rem;font-weight:400;margin:0 auto 36px;max-width:500px;line-height:1.65;text-transform:none;letter-spacing:0;">
+          {{ section.settings.subjudul }}
+        </p>
+      {% endif %}
+
+      {% comment %} CTA buttons {% endcomment %}
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:48px;">
+        {% if section.settings.cta_teks != blank and section.settings.cta_url != blank %}
+          <a href="{{ section.settings.cta_url }}"
+            style="display:inline-flex;align-items:center;gap:10px;background:#fff;color:#B3071C;font-size:1rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:15px 36px;border-radius:6px;text-decoration:none;border:2px solid #fff;transition:all .2s;"
+            onmouseover="this.style.background='#f5f0eb'"
+            onmouseout="this.style.background='#fff'"
+          >
+            {{ section.settings.cta_teks }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        {% endif %}
+        {% if section.settings.cta2_teks != blank and section.settings.cta2_url != blank %}
+          <a href="{{ section.settings.cta2_url }}"
+            style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;font-size:1rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:15px 36px;border-radius:6px;text-decoration:none;border:2px solid rgba(255,255,255,.5);transition:all .2s;"
+            onmouseover="this.style.borderColor='#fff';this.style.background='rgba(255,255,255,.1)'"
+            onmouseout="this.style.borderColor='rgba(255,255,255,.5)';this.style.background='transparent'"
+          >{{ section.settings.cta2_teks }}</a>
+        {% endif %}
+      </div>
+
+      {% comment %} ===== COUNTDOWN ===== {% endcomment %}
+      {% if section.settings.tampilkan_countdown and section.settings.countdown_target != blank %}
+        <div>
+          {% if section.settings.countdown_label != blank %}
+            <p style="color:rgba(255,255,255,.5);font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;">{{ section.settings.countdown_label }}</p>
+          {% endif %}
+          <div data-countdown="{% if section.settings.countdown_mode == 'rolling' %}rolling-3d{% else %}{{ section.settings.countdown_target }}{% endif %}" style="display:inline-flex;align-items:center;gap:10px;">
+            {% assign cdu = 'days,hours,minutes,seconds' | split: ',' %}
+            {% assign cdl = 'Hari,Jam,Menit,Detik' | split: ',' %}
+            {% for u in cdu %}
+              <div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+                <div style="background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.15);border-radius:8px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;">
+                  <span data-countdown-unit="{{ u }}" style="font-size:2rem;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.02em;">00</span>
+                </div>
+                <span style="font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.15em;text-transform:uppercase;">{{ cdl[forloop.index0] }}</span>
+              </div>
+              {% unless forloop.last %}
+                <span style="font-size:1.8rem;font-weight:900;color:rgba(255,255,255,.4);margin-bottom:18px;">:</span>
+              {% endunless %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  {% comment %} ===== KODE PROMO ===== {% endcomment %}
+  {% if section.settings.kode_promo != blank %}
+    <div style="background:#1a1a1a;padding:28px 24px;text-align:center;">
+      <div style="max-width:600px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;">
+        {% if section.settings.kode_promo_label != blank %}
+          <span style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:.1em;text-transform:uppercase;">{{ section.settings.kode_promo_label }}</span>
+        {% endif %}
+        <button id="promo-code-btn-{{ section.id }}" data-code="{{ section.settings.kode_promo }}"
+          style="display:inline-flex;align-items:center;gap:12px;background:transparent;color:#f5c842;font-family:monospace;font-size:1.4rem;font-weight:900;letter-spacing:.2em;padding:10px 24px;border-radius:8px;border:2px dashed rgba(245,200,66,.5);cursor:pointer;transition:all .25s;outline:none;"
+          onmouseover="this.style.borderColor='#f5c842';this.style.background='rgba(245,200,66,.08)'"
+          onmouseout="this.style.borderColor='rgba(245,200,66,.5)';this.style.background='transparent'"
+        >
+          {{ section.settings.kode_promo }}
+          <span style="display:inline-flex;align-items:center;gap:4px;font-size:10px;font-family:inherit;letter-spacing:.05em;font-weight:700;background:rgba(245,200,66,.15);padding:4px 10px;border-radius:6px;">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            SALIN
+          </span>
+        </button>
+        <span id="copy-ok-{{ section.id }}" class="ptw-copyok" style="color:#4ade80;font-size:12px;font-weight:700;">✓ Tersalin!</span>
+      </div>
+    </div>
+  {% endif %}
+
+
+  {% comment %} ===== GRID PRODUK ===== {% endcomment %}
+  {% if section.blocks.size > 0 %}
+    <div style="max-width:1120px;margin:0 auto;padding:56px 24px 72px;">
+
+      {% if section.settings.produk_judul != blank %}
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:32px;">
+          <div style="flex:1;height:1px;background:#ddd;"></div>
+          <p style="color:#888;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;">{{ section.settings.produk_judul }}</p>
+          <div style="flex:1;height:1px;background:#ddd;"></div>
+        </div>
+      {% endif %}
+
+      <div class="ptw-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        {% for block in section.blocks %}
+          {% if block.type == 'produk_promo' %}
+            {% assign prod = block.settings.produk %}
+            {% assign prod_url = prod.url | default: block.settings.url_produk %}
+            {% if section.settings.kode_promo != blank and prod_url != blank %}
+              {% assign promo_url = prod_url | append: '?discount=' | append: section.settings.kode_promo %}
+            {% else %}
+              {% assign promo_url = prod_url %}
+            {% endif %}
+            <div class="ptw-card" style="animation-delay:{{ forloop.index0 | times: 120 }}ms;" {{ block.shopify_attributes }}>
+              <div class="ptw-card-inner{% if block.settings.unggulan %} featured{% endif %}">
+
+                {% comment %} Gambar dari produk Shopify {% endcomment %}
+                <div style="position:relative;height:240px;overflow:hidden;background:#f0ebe4;">
+                  {% if prod != blank and prod.featured_image != blank %}
+                    <img src="{{ prod.featured_image | image_url: width: 600 }}"
+                      alt="{{ prod.title }}"
+                      width="600" height="400" loading="lazy"
+                      style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;"
+                      onmouseover="this.style.transform='scale(1.05)'"
+                      onmouseout="this.style.transform='scale(1)'"
+                    >
+                  {% else %}
+                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f5e8e0,#f0d8cc);">
+                      <span style="font-size:80px;line-height:1;">🌶️</span>
+                    </div>
+                  {% endif %}
+                  <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.15) 0%,transparent 50%);"></div>
+                  {% if block.settings.badge_kartu != blank %}
+                    <span style="position:absolute;top:12px;left:12px;background:#B3071C;color:#fff;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:4px;">
+                      {{ block.settings.badge_kartu }}
+                    </span>
+                  {% endif %}
+                  {% if block.settings.unggulan %}
+                    <span style="position:absolute;top:12px;right:12px;background:#1a1a1a;color:#f5c842;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:4px;">
+                      ★ FEATURED
+                    </span>
+                  {% endif %}
+                </div>
+
+                {% comment %} Konten {% endcomment %}
+                <div style="padding:20px 20px 22px;flex:1;display:flex;flex-direction:column;">
+                  <h3 style="color:#1a1a1a;font-size:1.2rem;font-weight:800;margin:0 0 6px;line-height:1.2;text-transform:uppercase;letter-spacing:.01em;">
+                    {{ prod.title | default: block.settings.nama_produk | default: 'Produk' }}
+                  </h3>
+                  <p style="color:#777;font-size:.85rem;margin:0 0 16px;line-height:1.6;font-weight:400;text-transform:none;letter-spacing:0;flex:1;">
+                    {% if block.settings.deskripsi_override != blank %}
+                      {{ block.settings.deskripsi_override }}
+                    {% elsif prod.description != blank %}
+                      {{ prod.description | strip_html | truncate: 90 }}
+                    {% endif %}
+                  </p>
+
+                  {% comment %} Harga dari Shopify — otomatis ikut mata uang & bahasa {% endcomment %}
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px;">
+                    <div>
+                      {% if prod != blank %}
+                        <span style="color:#bbb;font-size:.8rem;text-decoration:line-through;display:block;line-height:1.2;">
+                          {{ prod.price | money }}
+                        </span>
+                        <span style="color:#B3071C;font-size:1.5rem;font-weight:900;line-height:1;letter-spacing:-.01em;">
+                          {{ prod.price | times: 0.6 | money }}
+                        </span>
+                      {% endif %}
+                    </div>
+                    <span style="background:#fff0f0;color:#B3071C;font-size:9px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:4px;border:1px solid #ffcdd2;white-space:nowrap;">HEMAT 40%</span>
+                  </div>
+
+                  {% if promo_url != blank %}
+                    <a href="{{ promo_url }}"
+                      style="display:block;width:100%;text-align:center;background:#B3071C;color:#fff;border:2px solid #B3071C;font-size:.85rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:12px;border-radius:6px;text-decoration:none;transition:all .2s;"
+                      onmouseover="this.style.background='#8f0516';this.style.borderColor='#8f0516'"
+                      onmouseout="this.style.background='#B3071C';this.style.borderColor='#B3071C'"
+                    >{{ block.settings.teks_tombol | default: 'Buy Now — 40% OFF' }}</a>
+                  {% endif %}
+                </div>
+
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+    </div>
+  {% endif %}
+
+  {% comment %} S&K {% endcomment %}
+  {% if section.settings.syarat_ketentuan != blank %}
+    <div style="background:#ede8e2;padding:20px 24px;text-align:center;border-top:1px solid #ddd;">
+      <details style="display:inline-block;max-width:640px;">
+        <summary style="color:#999;font-size:11px;letter-spacing:.1em;cursor:pointer;list-style:none;transition:color .2s;font-weight:600;" onmouseover="this.style.color='#555'" onmouseout="this.style.color='#999'">
+          SYARAT &amp; KETENTUAN PROMO ▾
+        </summary>
+        <div style="margin-top:10px;color:#888;font-size:12px;line-height:1.8;text-align:left;">{{ section.settings.syarat_ketentuan }}</div>
+      </details>
+    </div>
+  {% endif %}
+
+</section>
+
+<script>
+(function() {
+  var sec = document.getElementById('promo-tw-{{ section.id }}');
+  if (!sec) return;
+
+  // Countdown
+  var cdWrap = sec.querySelector('[data-countdown]');
+  if (cdWrap) {
+    function pad(n) { return String(n).padStart(2,'0'); }
+
+    // Cek apakah setting pakai mode "3d" (rolling 3 hari otomatis)
+    var rawTarget = cdWrap.dataset.countdown;
+    var end;
+
+    if (rawTarget === '3d' || rawTarget === 'rolling-3d') {
+      // Mode rolling: ambil dari localStorage agar konsisten per pengunjung
+      var KEY = 'savor_promo_end_{{ section.id }}';
+      var stored = localStorage.getItem(KEY);
+      if (stored && parseInt(stored) > Date.now()) {
+        end = parseInt(stored);
+      } else {
+        // Set baru: 3 hari dari sekarang
+        end = Date.now() + (3 * 24 * 60 * 60 * 1000);
+        localStorage.setItem(KEY, end);
+      }
+    } else {
+      // Mode normal: pakai tanggal yang di-set di theme editor
+      end = new Date(rawTarget).getTime();
+    }
+
+    function tick() {
+      var diff = Math.max(0, end - Date.now());
+      var vals = {
+        days: Math.floor(diff/86400000),
+        hours: Math.floor(diff%86400000/3600000),
+        minutes: Math.floor(diff%3600000/60000),
+        seconds: Math.floor(diff%60000/1000)
+      };
+      Object.entries(vals).forEach(function(kv) {
+        var el = cdWrap.querySelector('[data-countdown-unit="'+kv[0]+'"]');
+        if (!el) return;
+        var v = pad(kv[1]);
+        if (el.textContent !== v) {
+          el.textContent = v;
+          el.classList.remove('ptw-numflip');
+          void el.offsetWidth;
+          el.classList.add('ptw-numflip');
+        }
+      });
+      if (diff > 0) setTimeout(tick, 1000);
+    }
+    tick();
+  }
+
+  // Copy code
+  var btn = sec.querySelector('[data-code]');
+  var ok  = sec.querySelector('#copy-ok-{{ section.id }}');
+  if (btn && ok) {
+    btn.addEventListener('click', function() {
+      navigator.clipboard && navigator.clipboard.writeText(btn.dataset.code).then(function() {
+        ok.classList.add('show');
+        setTimeout(function() { ok.classList.remove('show'); }, 2500);
+      });
+    });
+  }
+
+  // Card scroll reveal
+  var cards = sec.querySelectorAll('.ptw-card');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(function(c) { io.observe(c); });
+  } else {
+    cards.forEach(function(c) { c.classList.add('in'); });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Promo Landing (Tailwind)",
+  "class": "section-wrapper",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "produk_promo",
+      "name": "Produk Promo",
+      "settings": [
+        { "type": "product", "id": "produk", "label": "Pilih Produk Shopify" },
+        { "type": "text", "id": "badge_kartu", "label": "Badge", "default": "HEMAT 40%" },
+        { "type": "textarea", "id": "deskripsi_override", "label": "Deskripsi (kosongkan untuk pakai deskripsi produk)" },
+        { "type": "url", "id": "url_produk", "label": "Link Produk (opsional, otomatis jika produk dipilih)" },
+        { "type": "text", "id": "teks_tombol", "label": "Teks Tombol", "default": "Buy Now — 40% OFF" },
+        { "type": "checkbox", "id": "unggulan", "label": "Tampilkan sebagai Unggulan", "default": false }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "text", "id": "badge_promo", "label": "Badge Promo", "default": "🔥 Flash Sale — Hari Ini Saja!" },
+    { "type": "text", "id": "judul", "label": "Judul", "default": "Diskon Hingga 40%" },
+    { "type": "textarea", "id": "subjudul", "label": "Sub Judul", "default": "Stok terbatas! Segera pesan sebelum kehabisan." },
+    { "type": "header", "content": "Countdown Timer" },
+    { "type": "checkbox", "id": "tampilkan_countdown", "label": "Tampilkan Countdown", "default": true },
+    {
+      "type": "select",
+      "id": "countdown_mode",
+      "label": "Mode Countdown",
+      "options": [
+        { "value": "fixed", "label": "Tanggal Tetap" },
+        { "value": "rolling", "label": "Otomatis 3 Hari (rolling)" }
+      ],
+      "default": "fixed"
+    },
+    { "type": "text", "id": "countdown_target", "label": "Tanggal Berakhir — jika mode Tanggal Tetap (YYYY-MM-DDTHH:MM:SS)", "default": "2026-08-07T23:59:59" },
+    { "type": "text", "id": "countdown_label", "label": "Label Timer", "default": "Promo berakhir dalam" },
+    { "type": "header", "content": "Kode Promo" },
+    { "type": "text", "id": "kode_promo_label", "label": "Label Kode", "default": "Gunakan kode promo:" },
+    { "type": "text", "id": "kode_promo", "label": "Kode Promo", "default": "SAVOR40" },
+    { "type": "header", "content": "Tombol CTA" },
+    { "type": "text", "id": "cta_teks", "label": "Teks CTA Utama", "default": "Belanja Sekarang" },
+    { "type": "url", "id": "cta_url", "label": "Link CTA Utama" },
+    { "type": "text", "id": "cta2_teks", "label": "Teks CTA Kedua (opsional)" },
+    { "type": "url", "id": "cta2_url", "label": "Link CTA Kedua" },
+    { "type": "header", "content": "Grid Produk" },
+    { "type": "text", "id": "produk_judul", "label": "Label Grid", "default": "Produk dalam Promo Ini" },
+    { "type": "header", "content": "Syarat & Ketentuan" },
+    { "type": "richtext", "id": "syarat_ketentuan", "label": "Syarat & Ketentuan", "default": "<p>Promo berlaku untuk pembelian minimum Rp 100.000. Tidak dapat digabungkan dengan promo lain.</p>" }
+  ],
+  "presets": [
+    {
+      "name": "Promo Landing (Tailwind)",
+      "category": "Marketing",
+      "settings": {
+        "badge_promo": "🔥 Flash Sale — Hari Ini Saja!",
+        "judul": "Diskon Hingga 40%",
+        "subjudul": "Stok terbatas! Segera pesan sebelum kehabisan.",
+        "tampilkan_countdown": true,
+        "countdown_target": "2025-12-31T23:59:59",
+        "countdown_label": "Promo berakhir dalam",
+        "kode_promo": "SAVOR40",
+        "kode_promo_label": "Gunakan kode promo:",
+        "cta_teks": "Belanja Sekarang",
+        "produk_judul": "Produk dalam Promo Ini"
+      },
+      "blocks": [
+        { "type": "produk_promo", "settings": { "badge_kartu": "BEST SELLER", "deskripsi_override": "Saus Jepang pedas dengan rasa bold yang khas.", "teks_tombol": "Beli Sekarang — 40% OFF", "unggulan": true } },
+        { "type": "produk_promo", "settings": { "badge_kartu": "ORIGINAL", "deskripsi_override": "Saus BBQ Jepang klasik. Manis, gurih, dan bold.", "teks_tombol": "Beli Sekarang — 40% OFF" } },
+        { "type": "produk_promo", "settings": { "badge_kartu": "RASA BARU", "deskripsi_override": "Bawang putih panggang bertemu saus BBQ Jepang.", "teks_tombol": "Beli Sekarang — 40% OFF" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

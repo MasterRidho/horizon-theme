@@ -1,0 +1,65 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "promo_tw_section": {
+      "type": "promo-tw",
+      "blocks": {
+        "produk_1": {
+          "type": "produk_promo",
+          "settings": {
+            "produk": "hella-hot",
+            "badge_kartu": "BEST SELLER",
+            "deskripsi_override": "Saus Jepang pedas dengan rasa bold yang khas. Cocok untuk semua masakan.",
+            "teks_tombol": "Beli Sekarang — 40% OFF",
+            "unggulan": true
+          }
+        },
+        "produk_2": {
+          "type": "produk_promo",
+          "settings": {
+            "produk": "original",
+            "badge_kartu": "ORIGINAL",
+            "deskripsi_override": "Saus BBQ Jepang klasik. Manis, gurih, dan bold.",
+            "teks_tombol": "Beli Sekarang — 40% OFF",
+            "unggulan": false
+          }
+        },
+        "produk_3": {
+          "type": "produk_promo",
+          "settings": {
+            "produk": "roasted-garlic",
+            "badge_kartu": "RASA BARU",
+            "deskripsi_override": "Bawang putih panggang bertemu saus BBQ Jepang. Kaya dan dalam rasanya.",
+            "teks_tombol": "Beli Sekarang — 40% OFF",
+            "unggulan": false
+          }
+        }
+      },
+      "block_order": ["produk_1", "produk_2", "produk_3"],
+      "settings": {
+        "badge_promo": "🔥 Flash Sale — Hari Ini Saja!",
+        "judul": "DISKON 40% SEMUA SAUS",
+        "subjudul": "Hanya 3 hari! Dapatkan Japanese BBQ Sauce favorit kamu dengan harga terbaik.",
+        "tampilkan_countdown": true,
+        "countdown_mode": "rolling",
+        "countdown_target": "2026-08-07T23:59:59",
+        "countdown_label": "Penawaran berakhir dalam",
+        "kode_promo": "SAVOR40",
+        "kode_promo_label": "Gunakan kode promo:",
+        "cta_teks": "Belanja Semua Produk",
+        "cta_url": "shopify://collections/all",
+        "produk_judul": "Produk dalam Promo Ini",
+        "syarat_ketentuan": "<p>Diskon 40% berlaku dengan kode SAVOR40 saat checkout. Berlaku untuk 1 botol per produk. Tidak dapat digabungkan dengan promo lain. Stok terbatas.</p>"
+      }
+    }
+  },
+  "order": ["promo_tw_section"]
+}

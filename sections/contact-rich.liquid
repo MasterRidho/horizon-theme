@@ -1,0 +1,667 @@
+{% comment %}
+  Section: Halaman Kontak Lengkap
+  Menampilkan form kontak + info WhatsApp, alamat, jam operasional, dan peta.
+{% endcomment %}
+
+<div
+  class="contact-rich"
+  style="
+    background-color: {{ section.settings.background_color | default: 'transparent' }};
+    padding: {{ section.settings.padding_atas }}px 0 {{ section.settings.padding_bawah }}px;
+  "
+>
+  <div class="contact-rich__container">
+
+    {% comment %} Header {% endcomment %}
+    <div class="contact-rich__header">
+      {% if section.settings.badge != blank %}
+        <span class="contact-rich__badge" style="background-color: {{ section.settings.warna_aksen }}; color: {{ section.settings.warna_judul }};">
+          {{ section.settings.badge }}
+        </span>
+      {% endif %}
+      {% if section.settings.judul != blank %}
+        <h2 class="contact-rich__title" style="color: {{ section.settings.warna_judul }};">
+          {{ section.settings.judul }}
+        </h2>
+      {% endif %}
+      {% if section.settings.subjudul != blank %}
+        <p class="contact-rich__subtitle" style="color: {{ section.settings.warna_teks }};">
+          {{ section.settings.subjudul }}
+        </p>
+      {% endif %}
+    </div>
+
+    <div class="contact-rich__body">
+
+      {% comment %} KOLOM KIRI - Info Kontak {% endcomment %}
+      <div class="contact-rich__info" style="background-color: {{ section.settings.warna_kartu }}; border-color: {{ section.settings.warna_border }};">
+
+        {% comment %} WhatsApp {% endcomment %}
+        {% if section.settings.whatsapp_number != blank %}
+          <a
+            href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}"
+            class="contact-rich__channel contact-rich__channel--wa"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="background-color: rgba(37,211,102,0.1);"
+          >
+            <span class="contact-rich__channel-icon" style="background-color: #25D366;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.138.563 4.144 1.546 5.879L.064 23.521a.5.5 0 0 0 .615.612l5.807-1.525A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.68-.498-5.226-1.37l-.371-.214-3.857 1.013 1.032-3.759-.233-.39A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+              </svg>
+            </span>
+            <div class="contact-rich__channel-text">
+              <span class="contact-rich__channel-label" style="color: {{ section.settings.warna_judul }};">WhatsApp</span>
+              <span class="contact-rich__channel-value" style="color: {{ section.settings.warna_teks }};">{{ section.settings.whatsapp_number }}</span>
+              {% if section.settings.whatsapp_jam != blank %}
+                <span class="contact-rich__channel-note" style="color: {{ section.settings.warna_teks }};">{{ section.settings.whatsapp_jam }}</span>
+              {% endif %}
+            </div>
+            <span class="contact-rich__channel-arrow" style="color: {{ section.settings.warna_aksen }};">→</span>
+          </a>
+        {% endif %}
+
+        {% comment %} Email {% endcomment %}
+        {% if section.settings.email != blank %}
+          <a
+            href="mailto:{{ section.settings.email }}"
+            class="contact-rich__channel"
+            style="background-color: rgba(0,0,0,0.04);"
+          >
+            <span class="contact-rich__channel-icon" style="background-color: {{ section.settings.warna_aksen }};">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <div class="contact-rich__channel-text">
+              <span class="contact-rich__channel-label" style="color: {{ section.settings.warna_judul }};">Email</span>
+              <span class="contact-rich__channel-value" style="color: {{ section.settings.warna_teks }};">{{ section.settings.email }}</span>
+            </div>
+            <span class="contact-rich__channel-arrow" style="color: {{ section.settings.warna_aksen }};">→</span>
+          </a>
+        {% endif %}
+
+        {% comment %} Jam Operasional {% endcomment %}
+        {% if section.settings.jam_judul != blank %}
+          <div class="contact-rich__hours" style="border-top: 1px solid {{ section.settings.warna_border }};">
+            <h3 class="contact-rich__hours-title" style="color: {{ section.settings.warna_judul }};">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              {{ section.settings.jam_judul }}
+            </h3>
+            {% if section.settings.jam_senin_jumat != blank %}
+              <div class="contact-rich__hours-row">
+                <span style="color: {{ section.settings.warna_teks }};">Senin – Jumat</span>
+                <span style="color: {{ section.settings.warna_judul }}; font-weight: 600;">{{ section.settings.jam_senin_jumat }}</span>
+              </div>
+            {% endif %}
+            {% if section.settings.jam_sabtu != blank %}
+              <div class="contact-rich__hours-row">
+                <span style="color: {{ section.settings.warna_teks }};">Sabtu</span>
+                <span style="color: {{ section.settings.warna_judul }}; font-weight: 600;">{{ section.settings.jam_sabtu }}</span>
+              </div>
+            {% endif %}
+            {% if section.settings.jam_minggu != blank %}
+              <div class="contact-rich__hours-row">
+                <span style="color: {{ section.settings.warna_teks }};">Minggu</span>
+                <span style="color: {{ section.settings.warna_judul }}; font-weight: 600;">{{ section.settings.jam_minggu }}</span>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% comment %} Alamat {% endcomment %}
+        {% if section.settings.alamat != blank %}
+          <div class="contact-rich__address" style="border-top: 1px solid {{ section.settings.warna_border }};">
+            <h3 class="contact-rich__hours-title" style="color: {{ section.settings.warna_judul }};">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Alamat Kami
+            </h3>
+            <p style="color: {{ section.settings.warna_teks }}; font-size: 0.9rem; line-height: 1.6; margin: 0;">
+              {{ section.settings.alamat }}
+            </p>
+            {% if section.settings.maps_url != blank %}
+              <a
+                href="{{ section.settings.maps_url }}"
+                class="contact-rich__maps-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color: {{ section.settings.warna_aksen }};"
+              >
+                Lihat di Google Maps →
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+
+      </div>
+
+      {% comment %} KOLOM KANAN - Form Kontak {% endcomment %}
+      <div class="contact-rich__form-wrapper" style="background-color: {{ section.settings.warna_kartu }}; border-color: {{ section.settings.warna_border }};">
+        {% if section.settings.form_judul != blank %}
+          <h3 class="contact-rich__form-title" style="color: {{ section.settings.warna_judul }};">
+            {{ section.settings.form_judul }}
+          </h3>
+        {% endif %}
+
+        {%- form 'contact', id: 'ContactForm-rich' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="contact-rich__success" style="background: rgba(37,211,102,0.1); border-color: #25D366; color: {{ section.settings.warna_judul }};">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+              </svg>
+              {{ 'blocks.contact_form.post_success' | t }}
+            </div>
+          {%- endif -%}
+
+          <div class="contact-rich__fields">
+            <div class="contact-rich__field-row">
+              <div class="contact-rich__field">
+                <label class="contact-rich__label" for="ContactFormRich-name" style="color: {{ section.settings.warna_judul }};">
+                  Nama Lengkap <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="ContactFormRich-name"
+                  name="contact[name]"
+                  class="contact-rich__input"
+                  autocomplete="name"
+                  required
+                  placeholder="Nama kamu"
+                  style="border-color: {{ section.settings.warna_border }}; color: {{ section.settings.warna_judul }};"
+                  value="{{ form.name }}"
+                >
+              </div>
+              <div class="contact-rich__field">
+                <label class="contact-rich__label" for="ContactFormRich-phone" style="color: {{ section.settings.warna_judul }};">
+                  No. WhatsApp / HP
+                </label>
+                <input
+                  type="tel"
+                  id="ContactFormRich-phone"
+                  name="contact[phone]"
+                  class="contact-rich__input"
+                  autocomplete="tel"
+                  placeholder="08xx-xxxx-xxxx"
+                  style="border-color: {{ section.settings.warna_border }}; color: {{ section.settings.warna_judul }};"
+                  value="{{ form.phone }}"
+                >
+              </div>
+            </div>
+
+            <div class="contact-rich__field">
+              <label class="contact-rich__label" for="ContactFormRich-email" style="color: {{ section.settings.warna_judul }};">
+                Email <span aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="ContactFormRich-email"
+                name="contact[email]"
+                class="contact-rich__input"
+                autocomplete="email"
+                required
+                placeholder="email@kamu.com"
+                style="border-color: {{ section.settings.warna_border }}; color: {{ section.settings.warna_judul }};"
+                value="{{ form.email }}"
+              >
+            </div>
+
+            <div class="contact-rich__field">
+              <label class="contact-rich__label" for="ContactFormRich-topic" style="color: {{ section.settings.warna_judul }};">
+                Topik Pertanyaan
+              </label>
+              <select
+                id="ContactFormRich-topic"
+                name="contact[topic]"
+                class="contact-rich__input contact-rich__select"
+                style="border-color: {{ section.settings.warna_border }}; color: {{ section.settings.warna_judul }};"
+              >
+                <option value="">— Pilih topik —</option>
+                <option value="pemesanan">Pemesanan / Order</option>
+                <option value="pengiriman">Pengiriman & Tracking</option>
+                <option value="produk">Informasi Produk</option>
+                <option value="wholesale">Kerjasama / Wholesale</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="contact-rich__field">
+              <label class="contact-rich__label" for="ContactFormRich-message" style="color: {{ section.settings.warna_judul }};">
+                Pesan <span aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="ContactFormRich-message"
+                name="contact[body]"
+                class="contact-rich__input contact-rich__textarea"
+                required
+                placeholder="Tulis pesan kamu di sini..."
+                style="border-color: {{ section.settings.warna_border }}; color: {{ section.settings.warna_judul }};"
+                rows="5"
+              >{{ form.body }}</textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="contact-rich__submit"
+              style="background-color: {{ section.settings.warna_aksen }}; color: {{ section.settings.warna_judul }};"
+            >
+              {{ section.settings.tombol_kirim | default: 'Kirim Pesan' }}
+            </button>
+          </div>
+        {%- endform -%}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .contact-rich { width: 100%; }
+
+  .contact-rich__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .contact-rich__header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .contact-rich__badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+
+  .contact-rich__title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+
+  .contact-rich__subtitle {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin: 0;
+  }
+
+  .contact-rich__body {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .contact-rich__body { grid-template-columns: 1fr; }
+  }
+
+  .contact-rich__info,
+  .contact-rich__form-wrapper {
+    border: 1px solid;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Channels */
+  .contact-rich__channel {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: opacity 0.2s;
+  }
+
+  .contact-rich__channel:hover { opacity: 0.85; }
+
+  .contact-rich__channel-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-rich__channel-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+  }
+
+  .contact-rich__channel-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .contact-rich__channel-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .contact-rich__channel-note {
+    font-size: 0.75rem;
+    opacity: 0.65;
+  }
+
+  .contact-rich__channel-arrow {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* Hours */
+  .contact-rich__hours,
+  .contact-rich__address {
+    padding-top: 16px;
+    margin-top: 8px;
+  }
+
+  .contact-rich__hours-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .contact-rich__hours-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .contact-rich__maps-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .contact-rich__maps-link:hover { text-decoration: underline; }
+
+  /* Form */
+  .contact-rich__form-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 0 0 20px;
+  }
+
+  .contact-rich__success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .contact-rich__fields { display: flex; flex-direction: column; gap: 14px; }
+
+  .contact-rich__field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 480px) {
+    .contact-rich__field-row { grid-template-columns: 1fr; }
+  }
+
+  .contact-rich__field { display: flex; flex-direction: column; gap: 6px; }
+
+  .contact-rich__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .contact-rich__input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: transparent;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .contact-rich__input:focus {
+    outline: none;
+    border-color: currentColor;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  }
+
+  .contact-rich__textarea { resize: vertical; min-height: 120px; }
+
+  .contact-rich__submit {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    font-family: inherit;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .contact-rich__submit:hover { opacity: 0.85; }
+</style>
+
+{% schema %}
+{
+  "name": "Kontak Lengkap",
+  "class": "section-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Label (Badge)",
+      "default": "Hubungi Kami"
+    },
+    {
+      "type": "text",
+      "id": "judul",
+      "label": "Judul",
+      "default": "Ada yang Bisa Kami Bantu?"
+    },
+    {
+      "type": "textarea",
+      "id": "subjudul",
+      "label": "Sub Judul",
+      "default": "Tim kami siap membantu kamu dari Senin–Sabtu. Rata-rata respon dalam 1 jam."
+    },
+    {
+      "type": "header",
+      "content": "Info Kontak"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "Nomor WhatsApp (format: +628xxx)",
+      "default": "+6281234567890"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_jam",
+      "label": "Keterangan Jam WA",
+      "default": "Respon cepat dalam 1 jam"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Alamat Email",
+      "default": "hello@savor.id"
+    },
+    {
+      "type": "header",
+      "content": "Jam Operasional"
+    },
+    {
+      "type": "text",
+      "id": "jam_judul",
+      "label": "Judul Jam Operasional",
+      "default": "Jam Operasional"
+    },
+    {
+      "type": "text",
+      "id": "jam_senin_jumat",
+      "label": "Jam Senin – Jumat",
+      "default": "08.00 – 17.00 WIB"
+    },
+    {
+      "type": "text",
+      "id": "jam_sabtu",
+      "label": "Jam Sabtu",
+      "default": "09.00 – 14.00 WIB"
+    },
+    {
+      "type": "text",
+      "id": "jam_minggu",
+      "label": "Jam Minggu",
+      "default": "Libur"
+    },
+    {
+      "type": "header",
+      "content": "Alamat"
+    },
+    {
+      "type": "textarea",
+      "id": "alamat",
+      "label": "Alamat Lengkap",
+      "default": "Jl. Rempah Nusantara No. 12, Jakarta Selatan, DKI Jakarta 12345"
+    },
+    {
+      "type": "url",
+      "id": "maps_url",
+      "label": "Link Google Maps"
+    },
+    {
+      "type": "header",
+      "content": "Form Kontak"
+    },
+    {
+      "type": "text",
+      "id": "form_judul",
+      "label": "Judul Form",
+      "default": "Kirim Pesan ke Kami"
+    },
+    {
+      "type": "text",
+      "id": "tombol_kirim",
+      "label": "Teks Tombol Kirim",
+      "default": "Kirim Pesan"
+    },
+    {
+      "type": "header",
+      "content": "Warna"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Warna Background",
+      "default": "#f9f6f2"
+    },
+    {
+      "type": "color",
+      "id": "warna_kartu",
+      "label": "Warna Background Kartu",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "warna_judul",
+      "label": "Warna Judul",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "warna_teks",
+      "label": "Warna Teks",
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "color",
+      "id": "warna_aksen",
+      "label": "Warna Aksen",
+      "default": "#f5c842"
+    },
+    {
+      "type": "color",
+      "id": "warna_border",
+      "label": "Warna Border",
+      "default": "#e8e8e8"
+    },
+    {
+      "type": "header",
+      "content": "Jarak"
+    },
+    {
+      "type": "range",
+      "id": "padding_atas",
+      "label": "Jarak Atas",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bawah",
+      "label": "Jarak Bawah",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kontak Lengkap",
+      "category": "Informasi"
+    }
+  ]
+}
+{% endschema %}

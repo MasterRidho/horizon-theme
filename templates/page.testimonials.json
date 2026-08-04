@@ -1,0 +1,79 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "testimonials_section": {
+      "type": "testimonials",
+      "blocks": {
+        "testi_1": {
+          "type": "testimoni",
+          "settings": {
+            "rating": 5,
+            "judul_ulasan": "Beli lagi dan lagi!",
+            "ulasan": "<p>Sudah lebih dari 6 bulan saya jadi pelanggan setia Savor. Kualitasnya konsisten dan pengirimannya selalu cepat. Highly recommended untuk semua pecinta kuliner Indonesia!</p>",
+            "nama": "Dewi Rahayu",
+            "lokasi": "Surabaya",
+            "tanggal": "Juli 2025",
+            "nama_produk": "Sambal Bawang Crispy",
+            "terverifikasi": true,
+            "featured": false
+          }
+        },
+        "testi_2": {
+          "type": "testimoni",
+          "settings": {
+            "rating": 5,
+            "judul_ulasan": "Anak-anak pun suka!",
+            "ulasan": "<p>Awalnya ragu karena anak saya susah makan. Tapi begitu ditambahkan bumbu Savor, langsung habis! Bahannya aman dan tidak ada MSG berlebihan. Terima kasih Savor!</p>",
+            "nama": "Rina Kusuma",
+            "lokasi": "Bandung",
+            "tanggal": "Mei 2025",
+            "nama_produk": "Bumbu Rendang Instant",
+            "terverifikasi": true,
+            "featured": false
+          }
+        },
+        "testi_3": {
+          "type": "testimoni",
+          "settings": {
+            "rating": 5,
+            "judul_ulasan": "Rasa rumahan yang sesungguhnya",
+            "ulasan": "<p>Tinggal di luar negeri membuat saya kangen masakan Indonesia. Produk Savor benar-benar menyelamatkan! Rasanya persis seperti masakan ibu di rumah. Saya bahkan order dalam jumlah besar untuk stok 3 bulan.</p>",
+            "nama": "Ahmad Fauzi",
+            "lokasi": "Diaspora - Belanda",
+            "tanggal": "April 2025",
+            "nama_produk": "Bumbu Nasi Goreng",
+            "terverifikasi": true,
+            "featured": false
+          }
+        }
+      },
+      "block_order": ["testi_1", "testi_2", "testi_3"],
+      "settings": {
+        "badge": "Ulasan Pelanggan",
+        "judul": "Apa Kata Mereka?",
+        "subjudul": "Ribuan pelanggan setia telah merasakan kelezatan produk Savor.",
+        "tampilkan_statistik": true,
+        "rating_rata": "4.9",
+        "total_ulasan": "1.200+",
+        "kolom": "3",
+        "background_color": "#ffffff",
+        "warna_kartu": "#fafaf8",
+        "warna_judul": "#1a1a1a",
+        "warna_teks": "#3a3a3a",
+        "warna_aksen": "#B3071C",
+        "warna_border": "#ebebeb",
+        "padding_atas": 64,
+        "padding_bawah": 64
+      }
+    }
+  },
+  "order": ["testimonials_section"]
+}

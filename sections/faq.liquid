@@ -1,0 +1,561 @@
+{% comment %}
+  Section: FAQ / Pertanyaan Umum
+  Menampilkan daftar pertanyaan & jawaban dengan accordion interaktif.
+  Cocok untuk info produk makanan: kedaluwarsa, penyimpanan, pengiriman, dll.
+{% endcomment %}
+
+{% liquid
+  assign bg = section.settings.background_color
+%}
+
+<div
+  class="faq-section"
+  style="
+    background-color: {{ bg | default: 'transparent' }};
+    padding: {{ section.settings.padding_atas }}px 0 {{ section.settings.padding_bawah }}px;
+  "
+>
+  <div class="faq-section__container">
+
+    {% comment %} Header Section {% endcomment %}
+    {% if section.settings.judul != blank or section.settings.subjudul != blank %}
+      <div class="faq-section__header">
+        {% if section.settings.badge != blank %}
+          <span class="faq-section__badge" style="background-color: {{ section.settings.warna_aksen }}; color: {{ section.settings.warna_judul }};">
+            {{ section.settings.badge }}
+          </span>
+        {% endif %}
+        {% if section.settings.judul != blank %}
+          <h2 class="faq-section__title" style="color: {{ section.settings.warna_judul }};">
+            {{ section.settings.judul }}
+          </h2>
+        {% endif %}
+        {% if section.settings.subjudul != blank %}
+          <p class="faq-section__subtitle" style="color: {{ section.settings.warna_teks }};">
+            {{ section.settings.subjudul }}
+          </p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% comment %} Kategori Tabs {% endcomment %}
+    {% assign categories = '' %}
+    {% for block in section.blocks %}
+      {% if block.settings.kategori != blank %}
+        {% unless categories contains block.settings.kategori %}
+          {% assign categories = categories | append: block.settings.kategori | append: '|' %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+
+    {% if section.settings.tampilkan_kategori and categories != '' %}
+      {% assign category_list = categories | split: '|' | uniq %}
+      <div class="faq-section__tabs" role="tablist">
+        <button
+          class="faq-section__tab faq-section__tab--active"
+          data-faq-tab="semua"
+          role="tab"
+          aria-selected="true"
+          style="--aksen: {{ section.settings.warna_aksen }}; --judul: {{ section.settings.warna_judul }};"
+        >
+          Semua
+        </button>
+        {% for cat in category_list %}
+          {% if cat != '' %}
+            <button
+              class="faq-section__tab"
+              data-faq-tab="{{ cat | handleize }}"
+              role="tab"
+              aria-selected="false"
+              style="--aksen: {{ section.settings.warna_aksen }}; --judul: {{ section.settings.warna_judul }};"
+            >
+              {{ cat }}
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% comment %} FAQ Items {% endcomment %}
+    <div class="faq-section__list">
+      {% for block in section.blocks %}
+        {% if block.type == 'faq_item' and block.settings.pertanyaan != blank %}
+          <div
+            class="faq-section__item"
+            data-faq-category="{{ block.settings.kategori | handleize | default: 'semua' }}"
+            style="border-color: {{ section.settings.warna_border }};"
+            {{ block.shopify_attributes }}
+          >
+            <button
+              class="faq-section__question"
+              aria-expanded="false"
+              style="color: {{ section.settings.warna_judul }};"
+            >
+              <span class="faq-section__question-text">{{ block.settings.pertanyaan }}</span>
+              <span class="faq-section__icon" aria-hidden="true" style="color: {{ section.settings.warna_aksen }};">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-section__answer" hidden>
+              <div class="faq-section__answer-inner" style="color: {{ section.settings.warna_teks }};">
+                {{ block.settings.jawaban }}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      {% if section.blocks.size == 0 %}
+        <div class="faq-section__empty">
+          <p style="color: {{ section.settings.warna_teks }};">Tambahkan pertanyaan melalui editor tema.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    {% comment %} CTA bawah {% endcomment %}
+    {% if section.settings.cta_teks != blank %}
+      <div class="faq-section__cta">
+        <p style="color: {{ section.settings.warna_teks }};">{{ section.settings.cta_desc }}</p>
+        {% if section.settings.cta_url != blank %}
+          <a
+            href="{{ section.settings.cta_url }}"
+            class="faq-section__cta-btn"
+            style="background-color: {{ section.settings.warna_aksen }}; color: {{ section.settings.warna_judul }};"
+          >
+            {{ section.settings.cta_teks }}
+          </a>
+        {% else %}
+          <span class="faq-section__cta-btn" style="background-color: {{ section.settings.warna_aksen }}; color: {{ section.settings.warna_judul }};">
+            {{ section.settings.cta_teks }}
+          </span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<style>
+  .faq-section {
+    width: 100%;
+  }
+
+  .faq-section__container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header */
+  .faq-section__header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .faq-section__badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+
+  .faq-section__title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 12px;
+  }
+
+  .faq-section__subtitle {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0;
+    opacity: 0.8;
+  }
+
+  /* Tabs */
+  .faq-section__tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+
+  .faq-section__tab {
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 2px solid transparent;
+    background: transparent;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--judul);
+    border-color: var(--aksen);
+  }
+
+  .faq-section__tab:hover,
+  .faq-section__tab--active {
+    background-color: var(--aksen);
+  }
+
+  /* FAQ Items */
+  .faq-section__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .faq-section__item {
+    border-bottom: 1px solid;
+  }
+
+  .faq-section__item:first-child {
+    border-top: 1px solid;
+  }
+
+  .faq-section__item[data-hidden] {
+    display: none;
+  }
+
+  .faq-section__question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .faq-section__question-text {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .faq-section__icon {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    display: flex;
+  }
+
+  .faq-section__question[aria-expanded='true'] .faq-section__icon {
+    transform: rotate(180deg);
+  }
+
+  .faq-section__answer {
+    overflow: hidden;
+  }
+
+  .faq-section__answer-inner {
+    padding: 0 0 20px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    opacity: 0.85;
+  }
+
+  .faq-section__answer-inner p {
+    margin: 0 0 8px;
+  }
+
+  .faq-section__answer-inner p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* CTA */
+  .faq-section__cta {
+    margin-top: 48px;
+    text-align: center;
+    padding: 32px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .faq-section__cta p {
+    font-size: 0.95rem;
+    margin: 0 0 16px;
+    opacity: 0.8;
+  }
+
+  .faq-section__cta-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: default;
+    transition: opacity 0.2s;
+  }
+
+  a.faq-section__cta-btn {
+    cursor: pointer;
+  }
+
+  a.faq-section__cta-btn:hover {
+    opacity: 0.85;
+  }
+
+  .faq-section__empty {
+    padding: 40px;
+    text-align: center;
+    opacity: 0.5;
+  }
+</style>
+
+<script>
+  (function () {
+    var section = document.currentScript.closest('.faq-section') || document.querySelector('.faq-section');
+    if (!section) return;
+
+    // Accordion
+    section.querySelectorAll('.faq-section__question').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        var answer = this.nextElementSibling;
+        this.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) {
+          answer.hidden = true;
+        } else {
+          answer.hidden = false;
+        }
+      });
+    });
+
+    // Tabs
+    section.querySelectorAll('.faq-section__tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        section.querySelectorAll('.faq-section__tab').forEach(function (t) {
+          t.classList.remove('faq-section__tab--active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        this.classList.add('faq-section__tab--active');
+        this.setAttribute('aria-selected', 'true');
+
+        var target = this.dataset.faqTab;
+        section.querySelectorAll('.faq-section__item').forEach(function (item) {
+          if (target === 'semua' || item.dataset.faqCategory === target) {
+            delete item.dataset.hidden;
+          } else {
+            item.dataset.hidden = '';
+          }
+        });
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ / Pertanyaan",
+  "class": "section-wrapper",
+  "max_blocks": 20,
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "Pertanyaan",
+      "settings": [
+        {
+          "type": "select",
+          "id": "kategori",
+          "label": "Kategori",
+          "options": [
+            { "value": "", "label": "— Tanpa Kategori —" },
+            { "value": "Produk", "label": "Produk" },
+            { "value": "Pengiriman", "label": "Pengiriman" },
+            { "value": "Penyimpanan", "label": "Penyimpanan" },
+            { "value": "Pemesanan", "label": "Pemesanan" },
+            { "value": "Lainnya", "label": "Lainnya" }
+          ],
+          "default": ""
+        },
+        {
+          "type": "text",
+          "id": "pertanyaan",
+          "label": "Pertanyaan",
+          "default": "Berapa lama masa simpan produk ini?"
+        },
+        {
+          "type": "richtext",
+          "id": "jawaban",
+          "label": "Jawaban",
+          "default": "<p>Produk kami memiliki masa simpan 12 bulan dari tanggal produksi jika disimpan di tempat yang sejuk, kering, dan terhindar dari sinar matahari langsung.</p>"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Konten Header"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Label Kecil (Badge)",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "judul",
+      "label": "Judul",
+      "default": "Pertanyaan yang Sering Ditanyakan"
+    },
+    {
+      "type": "textarea",
+      "id": "subjudul",
+      "label": "Sub Judul",
+      "default": "Semua yang perlu kamu tahu tentang produk, pengiriman, dan cara pemesanan kami."
+    },
+    {
+      "type": "header",
+      "content": "Tampilan"
+    },
+    {
+      "type": "checkbox",
+      "id": "tampilkan_kategori",
+      "label": "Tampilkan Filter Kategori",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Warna"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Warna Background",
+      "default": "#fafaf8"
+    },
+    {
+      "type": "color",
+      "id": "warna_judul",
+      "label": "Warna Judul & Teks Tombol",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "warna_teks",
+      "label": "Warna Teks",
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "color",
+      "id": "warna_aksen",
+      "label": "Warna Aksen (badge, tab, ikon)",
+      "default": "#f5c842"
+    },
+    {
+      "type": "color",
+      "id": "warna_border",
+      "label": "Warna Garis Pemisah",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "header",
+      "content": "Tombol Bantuan (Opsional)"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_desc",
+      "label": "Teks deskripsi",
+      "default": "Masih ada pertanyaan? Tim kami siap membantu kamu."
+    },
+    {
+      "type": "text",
+      "id": "cta_teks",
+      "label": "Teks Tombol",
+      "default": "Hubungi Kami via WhatsApp"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link Tombol"
+    },
+    {
+      "type": "header",
+      "content": "Jarak"
+    },
+    {
+      "type": "range",
+      "id": "padding_atas",
+      "label": "Jarak Atas",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bawah",
+      "label": "Jarak Bawah",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ / Pertanyaan",
+      "category": "Informasi",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "kategori": "Produk",
+            "pertanyaan": "Berapa lama masa simpan produk Savor?",
+            "jawaban": "<p>Produk kami memiliki masa simpan 12 bulan dari tanggal produksi. Tanggal kedaluwarsa tercetak jelas di bagian belakang kemasan.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "kategori": "Penyimpanan",
+            "pertanyaan": "Bagaimana cara menyimpan produk yang sudah dibuka?",
+            "jawaban": "<p>Setelah dibuka, segera tutup kembali kemasan dengan rapat dan simpan di lemari es. Konsumsi dalam 7 hari setelah dibuka untuk cita rasa terbaik.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "kategori": "Pengiriman",
+            "pertanyaan": "Berapa lama waktu pengiriman ke seluruh Indonesia?",
+            "jawaban": "<p>Pengiriman ke Jawa: 1–2 hari kerja. Luar Jawa: 3–5 hari kerja. Semua pesanan dikemas dengan insulator agar produk tetap segar selama pengiriman.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "kategori": "Pemesanan",
+            "pertanyaan": "Apakah bisa pesan dalam jumlah besar / wholesale?",
+            "jawaban": "<p>Ya, kami melayani pemesanan grosir untuk reseller, kafe, dan restoran. Hubungi kami via WhatsApp untuk info harga spesial dan minimum order.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "kategori": "Produk",
+            "pertanyaan": "Apakah produk Savor mengandung bahan pengawet?",
+            "jawaban": "<p>Tidak. Produk kami 100% bebas pengawet buatan. Kami menggunakan metode alami seperti pengeringan dan fermentasi untuk menjaga kualitas produk.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
